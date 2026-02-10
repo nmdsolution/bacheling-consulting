@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  hcy-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bacheling-consulting
+    ports:
+      - "3010:80"
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+    networks:
+      - hcy-network
+
+networks:
+  hcy-network:
+    driver: bridge
